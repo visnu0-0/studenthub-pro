@@ -1,0 +1,145 @@
+.calculator-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 20px;
+}
+
+.calculator-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  max-width: 350px;
+  width: 100%;
+}
+
+.calculator-card h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.display {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  font-size: 32px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: right;
+  word-wrap: break-word;
+  word-break: break-all;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) inset;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-number {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+}
+
+.btn-number:hover {
+  background-color: #bdc3c7;
+  transform: scale(1.05);
+}
+
+.btn-number:active {
+  transform: scale(0.98);
+}
+
+.btn-operator {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-operator:hover {
+  background-color: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.btn-operator:active {
+  transform: scale(0.98);
+}
+
+.btn-function {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-function:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+.btn-function:active {
+  transform: scale(0.98);
+}
+
+.btn-equals {
+  background-color: var(--success);
+  color: white;
+  grid-column: span 2;
+}
+
+.btn-equals:hover {
+  background-color: #229954;
+  transform: scale(1.05);
+}
+
+.btn-equals:active {
+  transform: scale(0.98);
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 480px) {
+  .calculator-card {
+    padding: 15px;
+  }
+
+  .display {
+    font-size: 24px;
+    padding: 15px;
+  }
+
+  .btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .buttons-grid {
+    gap: 8px;
+  }
+}

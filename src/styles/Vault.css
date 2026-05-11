@@ -1,0 +1,245 @@
+.vault-container {
+  max-width: 980px;
+  margin: 0 auto;
+  background: rgba(10, 10, 10, 0.9);
+  border-radius: 26px;
+  padding: 44px;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 40px rgba(255, 69, 0, 0.3), inset 0 0 40px rgba(255, 69, 0, 0.1);
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+
+.vault-container::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.15) 0%, transparent 60%);
+  animation: vaultGlow 5s ease-in-out infinite alternate;
+}
+
+.vault-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.vault-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: particleFloat 8s ease-in-out infinite;
+}
+
+.vault-particle:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.vault-particle:nth-child(2) {
+  top: 60%;
+  left: 70%;
+  animation-delay: 2s;
+  width: 6px;
+  height: 6px;
+}
+
+.vault-particle:nth-child(3) {
+  top: 40%;
+  left: 40%;
+  animation-delay: 4s;
+}
+
+.vault-particle:nth-child(4) {
+  top: 80%;
+  left: 10%;
+  animation-delay: 1s;
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-30px) translateX(10px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-15px) translateX(-5px);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-40px) translateX(15px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes vaultGlow {
+  0% { opacity: 0.1; transform: rotate(0deg); }
+  100% { opacity: 0.2; transform: rotate(5deg); }
+}
+
+.vault-header {
+  text-align: center;
+  margin-bottom: 38px;
+  position: relative;
+  z-index: 1;
+}
+
+.vault-header h1 {
+  font-size: 34px;
+  color: var(--secondary);
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.vault-header p {
+  color: #ffccaa;
+  font-size: 16px;
+}
+
+.vault-actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 30px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.add-item-form {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid rgba(255, 69, 0, 0.3);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.vault-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.vault-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 69, 0, 0.3);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vault-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.vault-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 69, 0, 0.4);
+  border-color: var(--primary);
+}
+
+.item-icon {
+  font-size: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px var(--primary));
+}
+
+.item-content {
+  flex: 1;
+}
+
+.item-content h3 {
+  font-size: 17px;
+  color: var(--secondary);
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.item-content p {
+  color: #ffccaa;
+  font-size: 14px;
+}
+
+.btn-delete {
+  background: rgba(255, 99, 71, 0.2);
+  border: 1px solid rgba(255, 99, 71, 0.5);
+  color: #ffaa88;
+  font-size: 16px;
+  padding: 8px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+  background: rgba(255, 99, 71, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(255, 99, 71, 0.6);
+}
+
+.empty-vault {
+  text-align: center;
+  padding: 42px 20px;
+  color: #ffaa88;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .vault-container {
+    padding: 26px;
+  }
+
+  .vault-header h1 {
+    font-size: 26px;
+  }
+
+  .vault-items {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}
